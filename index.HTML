@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>MESOPOTAMIA | 3D Presentation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+height:100%;
+overflow:hidden;
+font-family:"Cinzel",serif;
+background:#000;
+}
+
+body{
+color:#fff;
+}
+
+/* LOADING SCREEN */
+
+#loader{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:99999;
+transition:1s;
+}
+
+#loader h1{
+font-size:6vw;
+margin-bottom:25px;
+animation:pulse 2s infinite;
+}
+
+.loader-ring{
+width:120px;
+height:120px;
+border:12px solid rgba(255,255,255,.15);
+border-top:12px solid #fff;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+#loader p{
+margin-top:25px;
+font-size:1.6rem;
+}
+
+/* PROGRESS BAR */
+
+#progress{
+position:fixed;
+top:0;
+left:0;
+height:6px;
+width:0;
+background:#fff;
+z-index:9999;
+transition:.5s;
+}
+
+/* SLIDES */
+
+.slide{
+position:absolute;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:60px;
+background-size:cover;
+background-position:center;
+transform:perspective(1800px) rotateY(90deg);
+}
+
+.slide::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.55);
+}
+
+.slide>*{
+position:relative;
+z-index:2;
+}
+
+.slide.active{
+display:flex;
+animation:show 1s forwards;
+}
+
+.title{
+font-size:6vw;
+animation:float 4s infinite;
+}
+
+.heading{
+font-size:4vw;
+margin-bottom:20px;
+}
+
+.text{
+font-size:2vw;
+max-width:1100px;
+line-height:1.8;
+}
+
+.team{
+list-style:none;
+font-size:1.8vw;
+}
+
+.team li{
+margin:8px 0;
+animation:slideIn 1s;
+}
+
+.counter{
+position:absolute;
+bottom:20px;
+right:25px;
+font-size:20px;
+}
+
+.controls{
+position:fixed;
+bottom:20px;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:0 20px;
+z-index:9999;
+}
+
+button{
+padding:14px 28px;
+border:none;
+font-size:18px;
+border-radius:12px;
+cursor:pointer;
+}
+
+/* ANIMATIONS */
+
+@keyframes spin{
+to{
+transform:rotate(360deg);
+}
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.08);
+}
+}
+
+@keyframes float{
+50%{
+transform:translateY(-10px);
+}
+}
+
+@keyframes show{
+from{
+opacity:0;
+transform:perspective(1800px) rotateY(90deg) scale(.8);
+}
+
+to{
+opacity:1;
+transform:perspective(1800px) rotateY(0) scale(1);
+}
+}
+
+@keyframes slideIn{
+from{
+opacity:0;
+transform:translateX(-300px);
+}
+
+to{
+opacity:1;
+transform:translateX(0);
+}
+}
+
+/* BACKGROUNDS */
+
+.bg1{
+background-image:
+linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.7)),
+url("https://upload.wikimedia.org/wikipedia/commons/5/50/Ziggurat_of_Ur.jpg");
+}
+
+.bg2{
+background-image:
+linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.7)),
+url("https://upload.wikimedia.org/wikipedia/commons/8/8d/Map_of_Mesopotamia%2C_1770_BCE_.jpg");
+}
+
+.bg3{
+background-image:
+linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.7)),
+url("https://upload.wikimedia.org/wikipedia/commons/e/e3/Fertile_Crescent_map.png");
+}
+
+.bg4{
+background-image:
+linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.7)),
+url("https://upload.wikimedia.org/wikipedia/commons/8/89/Statue_of_a_Sumerian_seated_worshiper.jpg");
+}
+
+.bg5{
+background-image:
+linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.7)),
+url("https://upload.wikimedia.org/wikipedia/commons/7/71/Cuneiform_script2.jpg");
+}
+
+.bg6{
+background-image:
+linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.7)),
+url("https://upload.wikimedia.org/wikipedia/commons/5/50/Ziggurat_of_Ur.jpg");
+}
+
+@media(max-width:768px){
+
+.title{
+font-size:12vw;
+}
+
+.heading{
+font-size:8vw;
+}
+
+.text,
+.team{
+font-size:4vw;
+}
+
+#loader h1{
+font-size:12vw;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+
+<h1>MESOPOTAMIA</h1>
+
+<div class="loader-ring"></div>
+
+<p>Loading Ancient Civilization...</p>
+
+</div>
+
+<div id="progress"></div>
+
+<div class="slide bg1 active">
+
+<h1 class="title">MESOPOTAMIA</h1>
+
+<p class="text">The Cradle of Civilization</p>
+
+<div class="counter">1/14</div>
+
+</div>
+
+<div class="slide bg2">
+
+<h2 class="heading">INTRODUCTION</h2>
+
+<p class="text">
+Mesopotamia means "the land between rivers." It developed between the Tigris and Euphrates rivers and became one of the earliest civilizations.
+</p>
+
+<div class="counter">2/14</div>
+
+</div>
+
+<div class="slide bg1">
+
+<h2 class="heading">TEAM MEMBERS</h2>
+
+<ul class="team">
+
+<li>Leader - AJAY</li>
+<li>11 - AJAY</li>
+<li>12 - ARYA</li>
+<li>13 - AUM</li>
+<li>14 - ANSHI</li>
+<li>15 - SHUBH</li>
+<li>16 - VIRAJ</li>
+<li>17 - HETA</li>
+<li>18 - KAVYA</li>
+<li>19 - OM</li>
+<li>20 - DEVANSH</li>
+
+</ul>
+
+<div class="counter">3/14</div>
+
+</div>
+
+<div class="slide bg2">
+<h2 class="heading">GEOGRAPHICAL LAND</h2>
+<p class="text">Mesopotamia was located in present-day Iraq and parts of Syria, Turkey and Kuwait.</p>
+<div class="counter">4/14</div>
+</div>
+
+<div class="slide bg3">
+<h2 class="heading">FERTILE CRESCENT</h2>
+<p class="text">Rich soil and rivers made this region ideal for agriculture.</p>
+<div class="counter">5/14</div>
+</div>
+
+<div class="slide bg4">
+<h2 class="heading">SUMERIANS</h2>
+<p class="text">The Sumerians built the first cities and developed mathematics and trade.</p>
+<div class="counter">6/14</div>
+</div>
+
+<div class="slide bg5">
+<h2 class="heading">CUNEIFORM WRITING</h2>
+<p class="text">Cuneiform was one of the earliest writing systems in history.</p>
+<div class="counter">7/14</div>
+</div>
+
+<div class="slide bg6">
+<h2 class="heading">ZIGGURAT</h2>
+<p class="text">Ziggurats were giant stepped temples used for religious ceremonies.</p>
+<div class="counter">8/14</div>
+</div>
+
+<div class="slide bg2">
+<h2 class="heading">AKKADIANS</h2>
+<p class="text">The Akkadians created one of the world's earliest empires.</p>
+<div class="counter">9/14</div>
+</div>
+
+<div class="slide bg1">
+<h2 class="heading">ASSYRIANS</h2>
+<p class="text">The Assyrians became famous for their military power and libraries.</p>
+<div class="counter">10/14</div>
+</div>
+
+<div class="slide bg2">
+<h2 class="heading">BABYLONIANS</h2>
+<p class="text">The Babylonians are famous for Hammurabi's Code of Laws.</p>
+<div class="counter">11/14</div>
+</div>
+
+<div class="slide bg3">
+<h2 class="heading">CONTRIBUTIONS</h2>
+<p class="text">Mesopotamia contributed to writing, mathematics, law, agriculture and architecture.</p>
+<div class="counter">12/14</div>
+</div>
+
+<div class="slide bg4">
+<h2 class="heading">CONCLUSION</h2>
+<p class="text">Mesopotamia influenced many later civilizations and changed human history.</p>
+<div class="counter">13/14</div>
+</div>
+
+<div class="slide bg6">
+<h1 class="title">THANK YOU</h1>
+
+<div class="counter">14/14</div>
+</div>
+
+<div class="controls">
+
+<button onclick="prevSlide()">◀️ Previous</button>
+
+<button onclick="nextSlide()">Next ▶️</button>
+
+</div>
+<script>
+
+const slides=document.querySelectorAll(".slide");
+
+const progress=document.getElementById("progress");
+
+let current=0;
+
+/* LOADING SCREEN */
+
+window.addEventListener("load",function(){
+
+setTimeout(function(){
+
+const loader=document.getElementById("loader");
+
+loader.style.opacity="0";
+
+setTimeout(function(){
+
+loader.style.display="none";
+
+},1000);
+
+},3000);
+
+});
+
+/* PROGRESS BAR */
+
+function updateProgress(){
+
+progress.style.width=
+((current+1)/slides.length)*100+"%";
+
+}
+
+/* SHOW SLIDE */
+
+function showSlide(index){
+
+slides[current].classList.remove("active");
+
+current=index;
+
+if(current<0){
+
+current=slides.length-1;
+
+}
+
+if(current>=slides.length){
+
+current=0;
+
+}
+
+slides[current].classList.add("active");
+
+updateProgress();
+
+}
+
+/* NEXT */
+
+function nextSlide(){
+
+showSlide(current+1);
+
+}
+
+/* PREVIOUS */
+
+function prevSlide(){
+
+showSlide(current-1);
+
+}
+
+/* KEYBOARD */
+
+document.addEventListener("keydown",function(e){
+
+if(e.key==="ArrowRight"){
+
+nextSlide();
+
+}
+
+if(e.key==="ArrowLeft"){
+
+prevSlide();
+
+}
+
+});
+
+/* TOUCH SUPPORT */
+
+let touchStartX=0;
+
+document.addEventListener("touchstart",function(e){
+
+touchStartX=e.changedTouches[0].screenX;
+
+});
+
+document.addEventListener("touchend",function(e){
+
+let touchEndX=e.changedTouches[0].screenX;
+
+if(touchEndX<touchStartX){
+
+nextSlide();
+
+}
+
+if(touchEndX>touchStartX){
+
+prevSlide();
+
+}
+
+});
+
+/* AUTO PLAY */
+
+setInterval(function(){
+
+nextSlide();
+
+},12000);
+
+/* FULLSCREEN */
+
+document.addEventListener("dblclick",function(){
+
+if(!document.fullscreenElement){
+
+document.documentElement.requestFullscreen();
+
+}else{
+
+document.exitFullscreen();
+
+}
+
+});
+
+/* PARTICLES */
+
+const particleContainer=document.createElement("div");
+
+particleContainer.style.position="fixed";
+
+particleContainer.style.top="0";
+
+particleContainer.style.left="0";
+
+particleContainer.style.width="100%";
+
+particleContainer.style.height="100%";
+
+particleContainer.style.pointerEvents="none";
+
+particleContainer.style.zIndex="1";
+
+document.body.appendChild(particleContainer);
+
+for(let i=0;i<40;i++){
+
+const particle=document.createElement("div");
+
+particle.style.position="absolute";
+
+particle.style.width="4px";
+
+particle.style.height="4px";
+
+particle.style.background="white";
+
+particle.style.borderRadius="50%";
+
+particle.style.left=Math.random()*100+"%";
+
+particle.style.top=Math.random()*100+"%";
+
+particle.style.opacity=Math.random();
+
+particle.style.animation=
+
+"particleMove "+
+
+(8+Math.random()*8)+
+
+"s linear infinite";
+
+particleContainer.appendChild(particle);
+
+}
+
+const style=document.createElement("style");
+
+style.innerHTML=`
+
+@keyframes particleMove{
+
+0%{
+
+transform:translateY(0);
+
+opacity:.2;
+
+}
+
+50%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-200px);
+
+opacity:0;
+
+}
+
+}
+
+`;
+
+document.head.appendChild(style);
+
+updateProgress();
+
+</script>
+
+</body>
+
+</html>
